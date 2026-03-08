@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>For You 💌</title>
-  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,500;1,400&family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,500;1,400&family=Quicksand:wght@300;500;700&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
   <style>
     :root {
       --pink: #FF8EBD;
@@ -14,9 +15,11 @@
       --lavender: #D4ADFC;
       --white: #FFFBFC;
       --dark: #3D2B3D;
-      --glass: rgba(255, 255, 255, 0.75);
-      --glass-border: rgba(255, 255, 255, 0.6);
       --accent: #b5838d;
+      --bg: #FDF8F8;
+      --glass: rgba(255, 255, 255, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.5);
+      --glass-dark: rgba(61, 43, 61, 0.85);
     }
 
     * { margin:0; padding:0; box-sizing:border-box; }
@@ -24,7 +27,7 @@
     html { scroll-behavior: smooth; }
 
     body {
-      background: #fffafa;
+      background: var(--bg);
       font-family: 'Quicksand', sans-serif;
       color: var(--dark);
       overflow-x: hidden;
@@ -32,150 +35,687 @@
       cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E💌%3C/text%3E%3C/svg%3E") 16 16, auto;
     }
 
+    /* Animated Background Orbs */
     .bg-canvas {
-      position: fixed; inset: 0; z-index: -1;
+      position: fixed;
+      inset: 0;
+      z-index: -1;
       background: radial-gradient(circle at 0% 0%, #fff5f8 0%, transparent 50%),
                   radial-gradient(circle at 100% 100%, #f0f7ff 0%, transparent 50%),
                   radial-gradient(circle at 50% 50%, #fdfcf0 0%, transparent 100%);
     }
 
-    .bg-silk { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+    .bg-silk {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
     .silk-orb {
-      position: absolute; border-radius: 50%;
-      filter: blur(100px); opacity: 0.3;
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.4;
       animation: drift 20s infinite alternate ease-in-out;
     }
-    .silk-orb:nth-child(1) { width:600px; height:600px; background:var(--pink); top:-200px; left:-100px; }
-    .silk-orb:nth-child(2) { width:500px; height:500px; background:var(--lavender); bottom:-100px; right:-100px; animation-delay:-5s; }
+
+    .silk-orb:nth-child(1) {
+      width: 600px;
+      height: 600px;
+      background: var(--pink);
+      top: -200px;
+      left: -100px;
+    }
+
+    .silk-orb:nth-child(2) {
+      width: 500px;
+      height: 500px;
+      background: var(--lavender);
+      bottom: -100px;
+      right: -100px;
+      animation-delay: -5s;
+    }
+
+    .silk-orb:nth-child(3) {
+      width: 400px;
+      height: 400px;
+      background: var(--mint);
+      top: 40%;
+      left: 50%;
+      transform: translateX(-50%);
+      animation-delay: -10s;
+      opacity: 0.25;
+    }
+
     @keyframes drift {
       from { transform: translate(0,0) scale(1); }
       to   { transform: translate(80px, 40px) scale(1.1); }
     }
 
-    .confetti-wrap { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
-    .petal { position:absolute; animation:fallDown linear infinite; opacity:0.6; pointer-events:none; }
-    @keyframes fallDown {
-      0%   { transform: translateY(-10vh) rotate(0deg); opacity:0; }
-      10%  { opacity:0.8; }
-      90%  { opacity:0.8; }
-      100% { transform: translateY(110vh) rotate(360deg); opacity:0; }
+    /* Navigation */
+    .nav {
+      position: fixed;
+      top: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      padding: 0.8rem 2rem;
+      border-radius: 100px;
+      display: flex;
+      gap: 2rem;
+      box-shadow: 0 10px 40px rgba(255, 142, 189, 0.15);
     }
 
-    .nav-bar {
-      position: sticky; top: 0; z-index: 100;
-      padding: 1.5rem 2rem;
-      display: flex; justify-content: space-between; align-items: center;
-      transition: all 0.3s ease;
-    }
-    .nav-bar.scrolled {
-      background: rgba(255,255,255,0.8);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-    }
-    .back-btn {
-      color: var(--pink); text-decoration: none;
-      font-weight: 800; font-size: 0.85rem;
-      text-transform: uppercase; letter-spacing: 0.15em;
-      display: flex; align-items: center; gap: 0.5rem;
-      transition: color 0.2s, transform 0.2s;
-    }
-    .back-btn:hover { color: var(--dark); transform: translateX(-4px); }
-
-    .main-content {
-      position: relative; z-index: 1;
-      max-width: 1000px; margin: 0 auto;
-      padding: 2rem 1.5rem 10rem;
+    .nav a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      position: relative;
+      transition: color 0.3s ease;
     }
 
-    .hero-section { text-align: center; margin-bottom: 6rem; padding: 4rem 0; }
-    .tag-container {
-      display: inline-flex; align-items: center; gap: 0.8rem;
-      background: white; border: 1px solid var(--pink);
-      padding: 0.5rem 1.5rem; border-radius: 100px;
+    .nav a:hover {
+      color: var(--pink);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .hero-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--accent);
       margin-bottom: 2rem;
-      box-shadow: 0 10px 30px rgba(255,142,189,0.1);
-      animation: fadeInDown 0.8s ease both;
+      background: var(--glass);
+      backdrop-filter: blur(15px);
+      padding: 0.6rem 1.5rem;
+      border-radius: 100px;
+      border: 1px solid var(--glass-border);
+      display: inline-block;
     }
-    .tag-dot { width:8px; height:8px; background:var(--pink); border-radius:50%; }
-    .tag-text { font-size:0.75rem; font-weight:800; letter-spacing:0.2em; text-transform:uppercase; color:var(--pink); }
+
     .hero-title {
-      font-family: 'Pacifico', cursive;
-      font-size: clamp(3rem,10vw,5.5rem); color: var(--dark); margin-bottom:1rem;
-      animation: zoomIn 1s cubic-bezier(0.175,0.885,0.32,1.275) both;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 12vw, 9rem);
+      font-weight: 400;
+      line-height: 0.9;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: revealTitle 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
     }
+
+    .hero-title span {
+      display: block;
+    }
+
+    .hero-title .name {
+      font-style: italic;
+      color: var(--pink);
+      position: relative;
+    }
+
+    @keyframes revealTitle {
+      from {
+        opacity: 0;
+        transform: translateY(60px);
+        filter: blur(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
     .hero-sub {
       font-family: 'Dancing Script', cursive;
-      font-size:1.8rem; color:var(--accent);
-      animation: fadeInUp 1s 0.2s both;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: var(--accent);
+      opacity: 0;
+      animation: fadeUp 1s ease 0.8s forwards;
     }
 
-    .content-grid { display:flex; flex-direction:column; gap:4rem; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.5s forwards;
+    }
+
+    .scroll-indicator span {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--pink), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.6); opacity: 0.5; }
+    }
+
+    /* Main Content */
+    .content {
+      position: relative;
+      z-index: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Section styling */
+    .section {
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .section-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      font-weight: 200;
+      color: var(--pink);
+      opacity: 0.25;
+      line-height: 1;
+    }
+
+    .section-meta {
+      flex: 1;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--dark);
+    }
+
+    /* Letter Section */
+    .letter-section {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 900px) {
+      .letter-section {
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: stretch;
+      }
+    }
 
     .glass-card {
       background: var(--glass);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--glass-border); border-radius: 50px;
-      padding: 4rem; box-shadow: 0 30px 60px rgba(0,0,0,0.03);
-      position: relative; transition: transform 0.4s ease;
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid var(--glass-border);
+      border-radius: 32px;
+      padding: 2.5rem;
+      box-shadow: 0 30px 60px rgba(61, 43, 61, 0.05);
+      position: relative;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
     }
-    .glass-card:hover { transform: translateY(-5px); }
 
-    .card-meta { display:flex; align-items:center; gap:1rem; margin-bottom:2.5rem; }
-    .card-index {
-      width:40px; height:40px; background:var(--dark); color:white;
-      display:flex; align-items:center; justify-content:center;
-      border-radius:14px; font-weight:800; font-size:0.9rem;
+    .glass-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 40px 80px rgba(255, 142, 189, 0.12);
     }
-    .card-label { font-weight:800; font-size:0.8rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); }
-    .card-heading { font-family:'Pacifico',cursive; font-size:2.5rem; margin-bottom:2rem; color:var(--dark); }
 
-    .letter-text { font-family:'Lora',serif; font-size:1.2rem; line-height:2.1; color:#3d343d; }
-    .letter-text p { margin-bottom:1.8rem; }
-    .signature { font-family:'Dancing Script',cursive; font-size:2.2rem; color:var(--pink); font-weight:700; margin-top:3rem; display:block; }
-
-    .poem-box { font-family:'Lora',serif; font-size:1.25rem; line-height:2.3; font-style:italic; color:#3d343d; padding:0 2rem; }
-    .poem-title { font-family:'Dancing Script',cursive; font-size:2rem; font-style:normal; font-weight:800; color:var(--dark); margin-bottom:2rem; display:block; }
-    .stanza { margin-bottom:2rem; }
-
-    .highlight-banner {
-      background:white; padding:3rem; border-radius:35px; text-align:center; margin:3rem 0;
-      box-shadow: inset 0 0 0 1px var(--glass-border), 0 15px 35px rgba(255,142,189,0.08);
-      position:relative;
+    .letter-card {
+      overflow: hidden;
     }
-    .highlight-banner::after {
-      content:'"'; position:absolute; top:10px; left:20px;
-      font-size:6rem; color:var(--pink); opacity:0.1;
-    }
-    .highlight-text { font-family:'Dancing Script',cursive; font-size:1.8rem; font-weight:700; color:#8B3A80; }
 
-    .page-footer { text-align:center; padding:4rem 2rem; margin-top:4rem; }
+    .letter-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--pink), var(--lavender), var(--mint));
+      border-radius: 32px 32px 0 0;
+    }
+
+    .letter-card::after {
+      content: '"';
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 10rem;
+      color: var(--pink);
+      opacity: 0.06;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .letter-text {
+      font-family: 'Lora', serif;
+      font-size: 1.1rem;
+      line-height: 2;
+      color: #3d343d;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-text p {
+      margin-bottom: 1.5rem;
+    }
+
+    .letter-text p:first-child {
+      font-size: 1.3rem;
+      font-weight: 500;
+    }
+
+    .signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: var(--pink);
+      font-weight: 700;
+      margin-top: 2rem;
+      display: block;
+      text-align: right;
+    }
+
+    /* Decorative card */
+    .decorative-card {
+      background: linear-gradient(135deg, var(--pink) 0%, var(--lavender) 100%);
+      border-radius: 32px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: none;
+    }
+
+    .decorative-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      border-radius: 32px;
+    }
+
+    .decorative-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 300;
+      color: white;
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
+      font-style: italic;
+    }
+
+    .decorative-heart {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      font-size: 3rem;
+      opacity: 0.4;
+    }
+
+    /* Poem Section */
+    .poem-card {
+      background: var(--glass-dark);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border-radius: 32px;
+      padding: 4rem 3rem;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .poem-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--pink), var(--lavender), transparent);
+    }
+
+    .poem-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .poem-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 1rem;
+      background: rgba(255, 142, 189, 0.15);
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      border-radius: 100px;
+    }
+
+    .poem-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: white;
+      font-weight: 700;
+    }
+
+    .poem-content {
+      max-width: 650px;
+      margin: 0 auto;
+      font-family: 'Lora', serif;
+      font-size: 1.1rem;
+      line-height: 2.4;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.85);
+      text-align: center;
+    }
+
+    .stanza {
+      margin-bottom: 2rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .stanza.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stanza:last-child {
+      color: var(--pink);
+      font-weight: 500;
+    }
+
+    /* Final Section */
+    .final-section {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 900px) {
+      .final-section {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+
+    .final-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--mint), var(--lavender));
+      border-radius: 4px 0 0 4px;
+    }
+
+    .final-text {
+      font-family: 'Lora', serif;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #3d343d;
+    }
+
+    .final-text p {
+      margin-bottom: 1.3rem;
+    }
+
+    .final-text strong {
+      display: block;
+      margin-top: 2rem;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      color: var(--dark);
+      font-size: 1rem;
+      font-style: normal;
+    }
+
+    /* Quote Card */
+    .quote-card {
+      background: linear-gradient(180deg, var(--peach) 0%, var(--pink) 100%);
+      border-radius: 32px;
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      border: none;
+    }
+
+    .quote-card::before {
+      content: open-quote;
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      color: white;
+      opacity: 0.25;
+      position: absolute;
+      top: 0;
+      left: 1rem;
+      line-height: 1;
+    }
+
+    .quote-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: white;
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      padding: 5rem 2rem;
+      position: relative;
+    }
+
+    .footer-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--pink), transparent);
+      margin: 0 auto 2.5rem;
+    }
+
     .footer-btn {
-      display:inline-flex; align-items:center; gap:1rem;
-      background:var(--dark); color:white;
-      padding:1.2rem 3.5rem; border-radius:100px;
-      text-decoration:none; font-weight:700;
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      color: var(--dark);
+      padding: 1.2rem 3rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
       transition: all 0.4s ease;
-      box-shadow:0 15px 40px rgba(0,0,0,0.1);
-    }
-    .footer-btn:hover { transform:scale(1.05) translateY(-4px); background:#5d3d5d; box-shadow:0 25px 50px rgba(0,0,0,0.15); }
-
-    .heart-float { margin-top:3rem; font-size:2.5rem; display:flex; justify-content:center; gap:1.5rem; }
-    .heart-float span { display:inline-block; animation:heartbeat 1.5s infinite ease-in-out; }
-    .heart-float span:nth-child(2) { animation-delay:0.3s; font-size:3.5rem; }
-    .heart-float span:nth-child(3) { animation-delay:0.6s; }
-    @keyframes heartbeat {
-      0%,100% { transform:scale(1); }
-      50% { transform:scale(1.2); }
+      box-shadow: 0 15px 40px rgba(255, 142, 189, 0.2);
     }
 
-    @keyframes fadeInDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
-    @keyframes fadeInUp   { from{opacity:0;transform:translateY(20px)}  to{opacity:1;transform:translateY(0)} }
-    @keyframes zoomIn     { from{opacity:0;transform:scale(0.9)}        to{opacity:1;transform:scale(1)}      }
+    .footer-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 50px rgba(255, 142, 189, 0.3);
+      background: var(--pink);
+      color: white;
+    }
 
-    @media (max-width:768px) {
-      .glass-card { padding:2.5rem 1.8rem; border-radius:35px; }
-      .poem-box { padding:0 1rem; font-size:1.1rem; }
-      .letter-text { font-size:1.1rem; }
+    .hearts {
+      margin-top: 2.5rem;
+      font-size: 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .hearts span {
+      display: inline-block;
+      animation: heartBeat 1.5s ease-in-out infinite;
+    }
+
+    .hearts span:nth-child(2) {
+      animation-delay: 0.2s;
+      font-size: 2.5rem;
+    }
+
+    .hearts span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    /* Floating Petals */
+    .petals-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1000;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      animation: petalFall linear infinite;
+      font-size: 1.5rem;
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg) translateX(0);
+        opacity: 0;
+      }
+      10% { opacity: 0.7; }
+      90% { opacity: 0.7; }
+      100% {
+        transform: translateY(110vh) rotate(720deg) translateX(50px);
+        opacity: 0;
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .section-number {
+        font-size: 4rem;
+      }
+
+      .glass-card {
+        padding: 2rem 1.5rem;
+        border-radius: 24px;
+      }
+
+      .poem-card {
+        padding: 3rem 2rem;
+        border-radius: 24px;
+      }
+
+      .section {
+        padding: 4rem 0;
+      }
+
+      .decorative-text {
+        font-size: 1.3rem;
+      }
+
+      .nav {
+        padding: 0.7rem 1.5rem;
+        gap: 1rem;
+      }
+
+      .nav a {
+        font-size: 0.65rem;
+      }
     }
   </style>
 </head>
@@ -185,139 +725,179 @@
 <div class="bg-silk">
   <div class="silk-orb"></div>
   <div class="silk-orb"></div>
+  <div class="silk-orb"></div>
 </div>
-<div class="confetti-wrap" id="petals"></div>
 
-<nav class="nav-bar" id="navbar">
-  <a href="index.html" class="back-btn">← back to sunshine</a>
+<div class="petals-container" id="petals"></div>
+
+<nav class="nav">
+  
+  <a href="#letter">Just For You</a>
 </nav>
 
-<div class="main-content">
-  <header class="hero-section">
-    <div class="tag-container">
-      <div class="tag-dot"></div>
-      <span class="tag-text">A private letter</span>
-      <div class="tag-dot"></div>
-    </div>
-    <h1 class="hero-title">For You, Queen Nessa</h1>
-    <p class="hero-sub">on this perfectly random, beautiful day</p>
-  </header>
-
-  <div class="content-grid">
-    <section class="glass-card">
-      <div class="card-meta">
-        <div class="card-index">01</div>
-        <div class="card-label">Personal Letter</div>
-      </div>
-      <h2 class="card-heading">A Letter From Me</h2>
-      <div class="letter-text">
-        <p>Hey you,</p>
-        <p>I know this isn't a special day on the calendar. No birthday, no anniversary, no grand occasion.
-        Just an ordinary day and that's exactly why I'm writing this. Because you don't need a reason
-        to be celebrated. You just need to exist, and that's enough.</p>
-        <p>I think about the little things. The way you laugh at your own jokes before you even finish telling them.
-        The way you scrunch your nose when something surprises you. The way you make ordinary moments feel like
-        they were written in a storybook somewhere. You do all of that without even trying.</p>
-        <p>Life is a lot of things busy, messy, loud, and unpredictable. But when you're in it, all of that
-        noise quiets down a little. You're the part of my day I look forward to most.</p>
-        <p>So here, on this random day, I just want you to know: I see you. I adore you.</p>
-        <p>No flowers. No big gestures. Just this little piece of the internet, made just for you nessa. 🌸</p>
-        <span class="signature">With all the love I have, always 💖</span>
-      </div>
-    </section>
-
-    <section class="glass-card">
-      <div class="card-meta">
-        <div class="card-index">02</div>
-        <div class="card-label">Poetry</div>
-      </div>
-      <h2 class="card-heading"></h2>
-      <div class="poem-box">
-        <span class="poem-title">My Daisy, My Spring</span>
-
-        <div class="stanza">
-  You make the day feel light,<br/>
-  A little smile, a gentle bright.<br/>
-  A smile from you can change my day,<br/>
-</div>
-
-  <div class="stanza">
-  The world is loud, but you’re my calm,<br/>
-  the world moves fast, but here I stay.<br/>
-  Noticing the little things you say,<br/>
-  a laugh, a glance, a gentle fling.
-</div>
-    
-<div class="stanza">
-  Not yet a story, not yet a ring,<br/>
-  Just quiet moments that you bring.<br/>
-  Still something in my heart takes wing <br/>
-  You’re my Daisy, my Spring.
-</div>
-
-<div class="stanza">
-  All signs that you’re my Daisy, my Spring,<br/>
-  You’re my Daisy, my Spring.
-</div>
-
-
-      </div>
-    </section>
-
-    <section class="glass-card">
-      <div class="card-meta">
-        <div class="card-index">03</div>
-        <div class="card-label">An Ending, Not a Goodbye</div>
-      </div>
-      <h2 class="card-heading">Before You Go...</h2>
-      <div class="letter-text">
-        <p>I made this a little page because sometimes words need a home.
-        And the things I feel for you are too big to just sit in a text message.</p>
-        <div class="highlight-banner">
-          <p class="highlight-text">"You deserve to be loved loudly, gently, and on random days especially the random days."</p>
-        </div>
-        <p>Hey, before you close this page, I just want to say one more thing. I know you’ve been through a lot in the past, and honestly hearing about it made me feel really sad for you. The story about your mom and the way someone broke your trust no one deserves to go through things like that.<br><br>
-
-I may not fully understand every feeling you carry, but I do care about you. And I want you to know you don’t have to face everything alone anymore. If you ever feel like sharing your thoughts, your worries, or even the little things that are on your mind, I’ll always be here to listen.<br><br>
-
-You can talk to me anytime, about anything. And if someday you don’t feel like talking at all, that’s okay too. I can just sit with you, even in silence, because sometimes just having someone there makes things a little easier.<br><br>
-
-I might not be perfect, and I may not always have the right words or be able to fix everything, but one thing I promise is that I’ll always try to be someone you can rely on. Someone who cares about you, respects you, and stays.<br><br>
-
-So whenever you feel heavy, tired, or just need someone beside you remember you can count on me. I'm here, and I’m not going anywhere. 🤍  <STRong>BYE BYE AND TAKE CAREE MAAM NESSA</STRong>
-    </section>
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-tag">A Private Letter</div>
+  <h1 class="hero-title">
+    <span>For You,</span>
+    <span class="name">Queen Nessa</span>
+  </h1>
+  <p class="hero-sub">on this perfectly random, beautiful day</p>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
   </div>
+</section>
 
-  <footer class="page-footer">
-    <a href="index.html" class="footer-btn">Back to the main page 🌸</a>
-    <div class="heart-float">
-      <span>💕</span><span>💖</span><span>💕</span>
+<!-- Main Content -->
+<div class="content">
+
+  <!-- Letter Section -->
+  <section class="section" id="letter">
+    <div class="section-header reveal">
+      <div class="section-number">01</div>
+      <div class="section-meta">
+        <div class="section-label">Personal Letter</div>
+        <h2 class="section-title">A Letter From Me</h2>
+      </div>
     </div>
-  </footer>
+
+    <div class="letter-section">
+      <div class="glass-card letter-card reveal">
+        <div class="letter-text">
+          <p>Hey you,</p>
+          <p>I know this isn't a special day on the calendar. No birthday, no anniversary, no grand occasion. Just an ordinary day and that's exactly why I'm writing this. Because you don't need a reason to be celebrated. You just need to exist, and that's enough.</p>
+          <p>I think about the little things. The way you laugh at your own jokes before you even finish telling them. The way you scrunch your nose when something surprises you. The way you make ordinary moments feel like they were written in a storybook somewhere. You do all of that without even trying.</p>
+          <p>Life is a lot of things busy, messy, loud, and unpredictable. But when you're in it, all of that noise quiets down a little. You're the part of my day I look forward to most.</p>
+          <p>So here, on this random day, I just want you to know: I see you. I adore you.</p>
+          <p>No flowers. No big gestures. Just this little piece of the internet, made just for you nessa.</p>
+          <span class="signature">With all the love I have, always</span>
+        </div>
+      </div>
+      <div class="glass-card decorative-card reveal">
+        <p class="decorative-text">You make ordinary moments feel like they were written in a storybook.</p>
+        <div class="decorative-heart">🌸</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Poem Section -->
+  <section class="section">
+    <div class="poem-card reveal">
+      <div class="poem-header">
+        <div class="poem-label">Poetry</div>
+        <h2 class="poem-title">My Daisy, My Spring</h2>
+      </div>
+      <div class="poem-content">
+        <div class="stanza">
+          You make the day feel light,<br/>
+          A little smile, a gentle bright.<br/>
+          A smile from you can change my day,
+        </div>
+        <div class="stanza">
+          The world is loud, but you're my calm,<br/>
+          the world moves fast, but here I stay.<br/>
+          Noticing the little things you say,<br/>
+          a laugh, a glance, a gentle fling.
+        </div>
+        <div class="stanza">
+          Not yet a story, not yet a ring,<br/>
+          Just quiet moments that you bring.<br/>
+          Still something in my heart takes wing<br/>
+          You're my Daisy, my Spring.
+        </div>
+        <div class="stanza">
+          All signs that you're my Daisy, my Spring,<br/>
+          You're my Daisy, my Spring.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final Section -->
+  <section class="section">
+    <div class="section-header reveal">
+      <div class="section-number">02</div>
+      <div class="section-meta">
+        <div class="section-label">An Ending, Not a Goodbye</div>
+        <h2 class="section-title">Before You Go...</h2>
+      </div>
+    </div>
+
+    <div class="final-section">
+      <div class="glass-card final-card reveal">
+        <div class="final-text">
+          <p>I made this a little page because sometimes words need a home. And the things I feel for you are too big to just sit in a text message.</p>
+          <p>Hey, before you close this page, I just want to say one more thing. I know you've been through a lot in the past, and honestly hearing about it made me feel really sad for you. The story about your mom and the way someone broke your trust no one deserves to go through things like that.</p>
+          <p>I may not fully understand every feeling you carry, but I do care about you. And I want you to know you don't have to face everything alone anymore. If you ever feel like sharing your thoughts, your worries, or even the little things that are on your mind, I'll always be here to listen.</p>
+          <p>You can talk to me anytime, about anything. And if someday you don't feel like talking at all, that's okay too. I can just sit with you, even in silence, because sometimes just having someone there makes things a little easier.</p>
+          <p>I might not be perfect, and I may not always have the right words or be able to fix everything, but one thing I promise is that I'll always try to be someone you can rely on. Someone who cares about you, respects you, and stays.</p>
+          <p>So whenever you feel heavy, tired, or just need someone beside you remember you can count on me. I'm here, and I'm not going anywhere.</p>
+          <strong>BYE BYE AND TAKE CAREE MAAM NESSA</strong>
+        </div>
+      </div>
+      <div class="glass-card quote-card reveal">
+        <p class="quote-text">"You deserve to be loved loudly, gently, and on random days especially the random days."</p>
+      </div>
+    </div>
+  </section>
+
 </div>
+
+<!-- Footer -->
+<footer class="page-footer">
+  <div class="footer-line"></div>
+  <a href="index.html" class="footer-btn">
+    <span>Back to the main page</span>
+  </a>
+  <div class="hearts">
+    <span>💕</span><span>💖</span><span>💕</span>
+  </div>
+</footer>
 
 <script>
-  // Navbar scroll effect
-  window.addEventListener('scroll', () => {
-    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
-  });
+  // Initialize petals
+  const petalsContainer = document.getElementById('petals');
+  const petalTypes = ['🌸', '🌷', '💕', '✨', '💖', '🌺', '⭐', '🍀'];
 
-  // Petal rain
-  const petals = ['🌸','🌷','💕','✨','💖','🌺','⭐','🍀'];
-  const wrap = document.getElementById('petals');
   function createPetal() {
-    const el = document.createElement('div');
-    el.className = 'petal';
-    el.textContent = petals[Math.floor(Math.random()*petals.length)];
-    el.style.left = Math.random()*100 + 'vw';
-    el.style.fontSize = (1+Math.random()*1.2) + 'rem';
-    const dur = 8+Math.random()*10;
-    el.style.animationDuration = dur + 's';
-    wrap.appendChild(el);
-    setTimeout(()=>el.remove(), dur*1000);
+    const petal = document.createElement('div');
+    petal.className = 'petal';
+    petal.textContent = petalTypes[Math.floor(Math.random() * petalTypes.length)];
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+    const duration = 10 + Math.random() * 12;
+    petal.style.animationDuration = duration + 's';
+    petalsContainer.appendChild(petal);
+    setTimeout(() => petal.remove(), duration * 1000);
   }
-  for(let i=0;i<15;i++) setTimeout(createPetal, Math.random()*5000);
-  setInterval(createPetal, 1200);
+
+  // Initial petals
+  for (let i = 0; i < 10; i++) {
+    setTimeout(createPetal, Math.random() * 5000);
+  }
+  setInterval(createPetal, 1500);
+
+  // Scroll reveal
+  const revealElements = document.querySelectorAll('.reveal');
+  const stanzas = document.querySelectorAll('.stanza');
+
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  revealElements.forEach(el => revealObserver.observe(el));
+  stanzas.forEach(el => revealObserver.observe(el));
 </script>
+
 </body>
 </html>
