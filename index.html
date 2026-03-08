@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Access | Rose Branding</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&family=Dancing+Script:wght@600;700&family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet"/>
+    <style>
+        :root {
+            --rose-pink: #FF8EBD;
+            --deep-rose: #b5838d;
+            --dark-plum: #3D2B3D;
+            --lavender: #D4ADFC;
+            --peach: #FFC3A0;
+            --mint: #96E6B3;
+            --cream-white: rgba(255, 251, 252, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FFFBFC;
+            font-family: 'Quicksand', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E✨%3C/text%3E%3C/svg%3E") 16 16, auto;
+        }
+
+        /* ── ANIMATED GRADIENT BACKGROUND ── */
+        .bg-gradient {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: linear-gradient(120deg, #fff5f8 0%, #f0f7ff 50%, #f5fff9 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ── FLOATING ORBS ── */
+        .bg-shapes {
+            position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+        }
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: floatShape 12s ease-in-out infinite;
+        }
+        .shape:nth-child(1) { width:450px; height:450px; background:var(--rose-pink); top:-100px; left:-50px; animation-delay:0s; }
+        .shape:nth-child(2) { width:350px; height:350px; background:var(--lavender); top:20%; right:-50px; animation-delay:2s; }
+        .shape:nth-child(3) { width:300px; height:300px; background:var(--mint); bottom:15%; left:-30px; animation-delay:4s; }
+        .shape:nth-child(4) { width:400px; height:400px; background:var(--peach); bottom:-50px; right:15%; animation-delay:1s; }
+
+        @keyframes floatShape {
+            0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            33% { transform: translate(40px, -60px) scale(1.1) rotate(10deg); }
+            66% { transform: translate(-30px, 30px) scale(0.9) rotate(-10deg); }
+        }
+
+        /* ── PARTICLES ── */
+        .confetti-wrap { position:fixed; inset:0; z-index:0; pointer-events:none; }
+        .petal { position:absolute; font-size:1.4rem; animation: fallDown linear infinite; opacity:0.6; pointer-events: none; }
+        @keyframes fallDown {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(110vh) translateX(60px) rotate(720deg); opacity: 0; }
+        }
+
+        /* ── LOGIN CARD ── */
+        .login-card {
+            background: var(--cream-white);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 30px 60px rgba(61, 43, 61, 0.15);
+            text-align: center;
+            z-index: 10;
+            transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+        }
+
+        .login-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 40px 80px rgba(61, 43, 61, 0.2);
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 40px;
+            padding: 2px;
+            background: linear-gradient(135deg, rgba(255,142,189,0.5), transparent);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: var(--dark-plum);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            font-family: 'Dancing Script', cursive;
+            color: var(--deep-rose);
+            font-size: 1.4rem;
+            margin-bottom: 35px;
+            font-weight: 700;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            color: var(--dark-plum);
+            font-size: 0.75rem;
+            margin-bottom: 8px;
+            margin-left: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+            opacity: 0.7;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 18px 25px;
+            border-radius: 100px;
+            border: 1px solid rgba(181, 131, 141, 0.2);
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--dark-plum);
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.4s ease;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+        }
+
+        input[type="password"]:focus {
+            border-color: var(--rose-pink);
+            background: white;
+            box-shadow: 0 10px 20px rgba(255, 142, 189, 0.15);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 100px;
+            background: var(--dark-plum);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 15px 30px rgba(61, 43, 61, 0.2);
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            background: #5d3d5d;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(61, 43, 61, 0.3);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        #message {
+            margin-top: 20px;
+            padding: 0 10px;
+            font-size: 1rem;
+            min-height: 1.4rem;
+            font-weight: 700;
+            font-family: 'Quicksand', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .error { color: #e63946; }
+        .success { color: var(--mint); }
+
+        .footer-note {
+            position: absolute;
+            bottom: 30px;
+            color: var(--dark-plum);
+            font-size: 0.8rem;
+            opacity: 0.5;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="bg-shapes">
+        <div class="shape"></div>
+        <div class="shape)</div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <div class="confetti-wrap" id="petals"></div>
+
+    <div class="login-card">
+        <h1>Hi, Sunshine 🌸</h1>
+        <p class="subtitle">A special space for a special person</p>
+        
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="password">Enter Security Key</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="btn">
+                Unlock Portal <span>✨</span>
+            </button>
+            <div id="message"></div>
+        </form>
+    </div>
+
+    <div class="footer-note">
+        POWERED BY Zohaib
+    </div>
+
+    <script>
+        const CORRECT_PASSWORD = "Nessa143";
+        const REDIRECT_URL = "main.html";
+        const symbols = ['🌸','✨','☁️','💕','🌷','⭐'];
+        
+        // Wholesome supportive error messages
+        const funErrors = [
+            "Not quite right, but you're still a superstar! ⭐",
+            "Try again! Even geniuses make mistakes sometimes. ✨",
+            "Wrong key, but don't worry, you've got this! 🌸",
+            "Incorrect... but your vibe is still 10/10! 🌈",
+            "Just a tiny slip-up. Give it another go, bestie! 🌷",
+            "Password denied, but you're still a masterpiece! 🎨",
+            "Oops! The portal is being shy. Try one more time! ☁️",
+            "That's not it, but I believe in you! 💖"
+        ];
+
+        function createPetal() {
+            const container = document.getElementById('petals');
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            petal.style.left = Math.random() * 100 + 'vw';
+            
+            const size = Math.random() * 1.2 + 0.6;
+            petal.style.fontSize = size + 'rem';
+            
+            const duration = Math.random() * 5 + 8;
+            petal.style.animationDuration = duration + 's';
+            petal.style.transform = `rotate(${Math.random() * 360}deg)`;
+            
+            container.appendChild(petal);
+            setTimeout(() => petal.remove(), duration * 1000);
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const passInput = document.getElementById('password');
+            const msg = document.getElementById('message');
+            const card = document.querySelector('.login-card');
+            
+            if (passInput.value === CORRECT_PASSWORD) {
+                msg.textContent = "Access granted! Welcome back, sunshine! ✨";
+                msg.className = "success";
+                passInput.style.borderColor = "var(--mint)";
+                
+                setTimeout(() => {
+                    window.location.href = REDIRECT_URL;
+                }, 1200);
+            } else {
+                // Select a random fun/supportive error
+                const randomMsg = funErrors[Math.floor(Math.random() * funErrors.length)];
+                msg.textContent = randomMsg;
+                msg.className = "error";
+                passInput.value = "";
+                passInput.focus();
+                
+                card.style.animation = "shake 0.4s ease";
+                setTimeout(() => card.style.animation = "", 400);
+            }
+        });
+
+        // Initialize background movement
+        window.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.shape');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            shapes.forEach((shape, idx) => {
+                const speed = (idx + 1) * 15;
+                shape.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+
+        // Particle generation
+        setInterval(createPetal, 1000);
+        for(let i=0; i<15; i++) setTimeout(createPetal, Math.random() * 2000);
+    </script>
+</body>
+</html>
